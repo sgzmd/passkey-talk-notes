@@ -382,9 +382,7 @@ that means:
 
 <!-- ex -->
 
-Signed in with a **passkey on a device used for years**; or **recovered account via email 10 minutes
-ago**; or **6-month-old session** — even if original login was legitimate, **somebody could have
-stolen it since**.
+Signed in with a **passkey on a device used for years** --> order something **existing** addreess; or **recovered account via email 10 minutes ago** in Cambodia, changing **payout account**.
 
 <!-- p -->
 
