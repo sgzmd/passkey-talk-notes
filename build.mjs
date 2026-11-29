@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import MarkdownIt from 'markdown-it';
 
 const markdown = new MarkdownIt({ html: false, breaks: false });
@@ -81,12 +81,5 @@ for (const slide of slides) {
 
 const banner = '<!-- Generated from slides.md by npm run build. Edit slides.md instead. -->\n';
 const standalone = banner + output;
-const legacy = 'beyond_passkeys_v4_s26_ultra_ipad_presenter.html';
-await mkdir(new URL('./dist/', base), { recursive: true });
-await Promise.all([
-  writeFile(new URL('./index.html', base), standalone),
-  writeFile(new URL(`./${legacy}`, base), standalone),
-  writeFile(new URL('./dist/index.html', base), standalone),
-  writeFile(new URL(`./dist/${legacy}`, base), standalone)
-]);
-console.log(`Built ${slides.length} slides into index.html and ${legacy}`);
+await writeFile(new URL('./index.html', base), standalone);
+console.log(`Built ${slides.length} slides into index.html`);

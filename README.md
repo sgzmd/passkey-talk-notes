@@ -14,21 +14,16 @@ To edit a preview, replace its image in `assets/slides/` or change its path in
 ## Build locally
 
 ```sh
-npm ci
-npm run build
+make all
 ```
 
-The build creates standalone `index.html` and
-`beyond_passkeys_v4_s26_ultra_ipad_presenter.html` files with the images embedded.
-Open either file directly in a browser. The HTML and `dist/` files are generated;
-make content changes in `slides.md`.
+The build creates a standalone `index.html` with the images embedded. Open it
+directly in a browser. Make content changes in `slides.md`; `index.html` is
+generated.
 
 ## Publish
 
-Pushing to `main` runs [.github/workflows/pages.yml](.github/workflows/pages.yml),
-which builds and deploys both URLs. In the repository's **Settings → Pages →
-Build and deployment**, set **Source** to **GitHub Actions** once. The presenter
-will then be available at:
+Commit the generated `index.html` with your slide edits for branch-based GitHub
+Pages publishing. The presenter is available at:
 
 - <https://sgzmd.github.io/passkey-talk-notes/index.html>
-- <https://sgzmd.github.io/passkey-talk-notes/beyond_passkeys_v4_s26_ultra_ipad_presenter.html>
