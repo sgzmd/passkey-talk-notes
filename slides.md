@@ -156,7 +156,7 @@ device tomorrow**.
 
 <!-- sub -->
 
-And we haven't even accounted for the **cloud sync accounts behind those passkeys**, which add yet
+And then there are **cloud sync accounts behind those passkeys**, which add yet
 another set of relationships.
 
 <!-- p -->
@@ -327,49 +327,13 @@ untouched** because passkeys are treated as **"high-assurance credentials."**
 
 <!-- warn -->
 
-When **Passkey B signs a challenge tomorrow**, the cryptographic signature is **100% valid**. **The
+When **Passkey B signs in tomorrow**, the cryptographic signature is **100% valid**. **The
 maths works.**
 
 <!-- key -->
 
 But the maths only proves **possession of a registered private key** — it tells you nothing about
-**enrollment provenance**: what kind of **session registered that key**, from **what device**, and
-whether that session was **later found to be compromised**.
-
-# A strong login does not guarantee a safe session
-
-![Slide 10 preview](assets/slides/10.jpg)
-
-<!-- p -->
-
-Even when the legitimate owner signs in with **Passkey A**, **passkeys only authenticate the front
-door**.
-
-<!-- q -->
-
-**What happens millisecond-two after Passkey verified?** Usually, the server mints a **bearer
-session token or cookie**.
-
-<!-- sub -->
-
-If **infostealer malware**, an **accessibility overlay**, or **XSS** steals that token, the attacker
-doesn't need to phish the passkey → they just **replay the session**.
-
-<!-- p -->
-
-Luckily, this exact problem is actually quite **solveable**, to an extent:
-
-<!-- sub -->
-
-1. **Binding sessions to hardware** via **DPoP** or emerging standards like **Device-Bound Session
-Credentials (DBSC)**; 2. Using passkeys where they shine brightest in e-commerce — as 
-a **frictionless, 1-second biometric step-up check** right before a sensitive action like 
-**changing payouts** or **shipping to a new address**.
-
-<!-- key -->
-
-**Corollary** to that — **DPoP wouldn't survive app restore on the new device** — but with passkeys it
-doesn't have to, as **getting back to the account takes only one tap**. 
+**which session created** it, and whether it was later **found to be compromised.**
 
 # Authentication is not an on/off switch
 
@@ -377,12 +341,12 @@ doesn't have to, as **getting back to the account takes only one tap**.
 
 <!-- key -->
 
-Going back to our **problem**: once logged in, most apps treat **authn = yes/no**. Authenticated == trusted. Think what
+This goes to the core of our **problem**: once logged in, most apps treat **authn = yes/no**. Authenticated == trusted. Think what
 that means:
 
 <!-- ex -->
 
-Signed in with a **passkey on a device used for years** --> order something **existing** addreess; or **recovered account via email 10 minutes ago** in Cambodia, changing **payout account**.
+Signed in with a **passkey on a device used for years** --> order something **existing** address; or **recovered account via email 10 minutes ago** in Cambodia, changing **payout account**.
 
 <!-- p -->
 
@@ -420,7 +384,7 @@ on them → **kill conversion**.
 
 <!-- key -->
 
-Cannot build real-time risk decisioning until you build **post-factor, time-series ATO detection**
+Cannot build real-time risk decisioning until you build **post-facto, time-series ATO detection**
 showing actual compromise over **days and weeks** — which, yeah, means **looking at ATO happening
 and essentially doing nothing**.
 
@@ -435,26 +399,22 @@ Split policies into **3 distinct tiers** on a **shared signal + policy engine**:
 
 <!-- p -->
 
-**1. Real-Time Prevention (Zero Trust access):**
+**1. Post-Facto ATO Detection:**
 
 <!-- sub -->
 
-Rules must be **broad + relaxed** so you **never block legitimate shoppers**. Here PKs shine — not
-just login, but **1-second biometric step-up challenge** on out-of-character actions. **Fingerprint
-/ Face ID tap** = virtually frictionless → **near-zero GMV / conversion loss** for honest users.
+First you have **ATO Detection**. Real ATOs unfold over **days or weeks**: failed logins → unvetted session → recovery edit → new PK enrollment. **Daily time-series batch engine** correlates sequences (+ **failed real-time step-ups** as high-confidence signal) → labels compromised accts w/ **high precision** - you can often use this data to train ML models, which will not be as precise, but provide **much better coverage** - very useful once you move into ...
 
 <!-- p -->
 
-**2. Post-Factor ATO Detection:**
+**2. Real-Time Prevention (actual Continuous Authentication):**
 
 <!-- sub -->
 
-Real ATOs unfold over **days or weeks**: failed logins → unvetted session → recovery edit → new PK
-enrollment. **Daily time-series batch engine** correlates sequences (+ **failed real-time step-ups**
-as high-confidence signal) → labels compromised accts w/ **high precision** to train **ML
-classifiers** (**ML groundtruth**) while **recovering those users**.
+Rules must be **broad + relaxed** so you **never block legitimate shoppers** - and **model thresholds** should be very **conservative**. Here PKs shine (when they work) — not just login, but **1-second biometric step-up challenge** on out-of-character actions. **Fingerprint / Face ID tap** = virtually frictionless → **near-zero GMV / conversion loss** for honest users.
 
 <!-- p -->
+
 
 **3. Compromise Measurement:**
 
