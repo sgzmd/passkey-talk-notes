@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050709">
-<title>Beyond Passkeys (v4) — S26 Ultra &amp; iPad Presenter</title>
+<title>Beyond Passkeys (v4) — S26 Ultra, iPad &amp; Mac Presenter</title>
 <style>
   :root {
     --bg: #050709;
@@ -137,6 +137,9 @@
     color: var(--amber);
     background: var(--amber-bg);
   }
+  .fit-btn {
+    display: none;
+  }
 
   /* 15-slide segmented scrubber */
   .scrubber {
@@ -217,6 +220,9 @@
     font-weight: 800;
     color: var(--text-strong);
     letter-spacing: -0.015em;
+  }
+  .next-cue {
+    display: none;
   }
 
   /* Notes stack — big glanceable text with larger, brighter bold triggers */
@@ -608,6 +614,168 @@
       grid-template-columns: repeat(4, 1fr);
     }
   }
+
+  /* =====================================================================
+     MacBook Air & Desktop Widescreen (1200px+ landscape)
+     Full-estate layout with per-slide auto-fit typography
+     ===================================================================== */
+  @media (min-width: 1200px) and (orientation: landscape) {
+    .app {
+      max-width: 1760px;
+    }
+    .topbar {
+      padding: 8px 28px;
+      gap: 10px;
+    }
+    .slide-pill {
+      font-size: 15px;
+      padding: 5px 11px;
+    }
+    .chip-btn {
+      font-size: 14px;
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 9px;
+    }
+    .fit-btn {
+      display: inline-flex;
+    }
+    .scrubber {
+      padding: 5px 28px 6px;
+      gap: 5px;
+    }
+    .seg {
+      height: 7px;
+      border-radius: 4px;
+    }
+    .stage {
+      grid-template-columns: clamp(230px, 20vw, 300px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 14px 28px;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .preview-row {
+      position: static;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+    }
+    .slide-title {
+      font-size: clamp(20px, 1.55vw, 26px);
+      line-height: 1.22;
+    }
+    .next-cue {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+      background: transparent;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+    }
+    .next-cue:hover .next-cue-title {
+      color: var(--teal);
+    }
+    .next-cue:disabled {
+      cursor: default;
+    }
+    .next-cue:disabled:hover .next-cue-title {
+      color: var(--ink-sub);
+    }
+    .next-cue-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .next-cue-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink-sub);
+      transition: color 0.15s ease;
+    }
+    .notes-stack {
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 6px;
+      justify-content: safe center;
+      gap: 0.40em;
+      font-size: var(--desktop-note-size, 26px);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .chunk-p,
+    .chunk-sub,
+    .chunk-ex,
+    .chunk-q,
+    .chunk-key,
+    .chunk-warn {
+      font-size: 1em;
+      line-height: 1.38;
+    }
+    .notes-stack strong {
+      font-size: 1.06em;
+    }
+    .chunk-p {
+      padding: 0.04em 0.1em;
+    }
+    .chunk-sub {
+      margin-left: 0.65em;
+      padding: 0.06em 0 0.06em 0.58em;
+      border-left-width: 3px;
+    }
+    .chunk-ex {
+      margin-left: 0.8em;
+      padding: 0.30em 0.55em;
+      border-left-width: 3.5px;
+      border-radius: 0 11px 11px 0;
+    }
+    .chunk-q,
+    .chunk-key,
+    .chunk-warn {
+      padding: 0.34em 0.58em;
+      border-left-width: 5px;
+      border-radius: 0 12px 12px 0;
+    }
+    .dock {
+      padding: 8px 28px 10px;
+      grid-template-columns: 160px auto 220px;
+      justify-content: center;
+      gap: 12px;
+    }
+    .nav-btn {
+      min-height: 44px;
+      font-size: 15px;
+      border-radius: 11px;
+    }
+    .nav-btn.grid-btn {
+      min-width: 110px;
+      font-size: 14px;
+    }
+    .lightbox-card {
+      max-width: min(1100px, 90vw);
+    }
+    .grid-sheet {
+      max-width: min(1280px, 92vw);
+    }
+    .grid-body {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
 </style>
 </head>
 <body>
@@ -619,6 +787,7 @@
     <div class="top-controls">
       <button type="button" class="chip-btn" id="fontDownBtn" aria-label="Decrease font size">A−</button>
       <button type="button" class="chip-btn" id="fontUpBtn" aria-label="Increase font size">A+</button>
+      <button type="button" class="chip-btn fit-btn" id="fitBtn" title="Auto-fit notes to screen (F)">Fit</button>
       <button type="button" class="chip-btn timer-btn" id="timerBtn" title="Tap to start/pause, double-tap to reset">00:00</button>
       <button type="button" class="chip-btn" id="wakeBtn" title="Keep screen awake">Wake</button>
       <button type="button" class="chip-btn" id="themeBtn" aria-label="Toggle dark or light theme">☀</button>
@@ -634,6 +803,10 @@
         <span class="thumb-zoom-hint">Zoom</span>
       </button>
       <h1 class="slide-title" id="slideTitle"></h1>
+      <button type="button" class="next-cue" id="nextCue" title="Go to next slide">
+        <span class="next-cue-label">Up next</span>
+        <span class="next-cue-title" id="nextCueTitle"></span>
+      </button>
     </section>
 
     <section class="notes-stack" id="notesStack"></section>
@@ -961,9 +1134,16 @@ const SLIDES = Array.from(document.getElementById('slides').content.querySelecto
   }))
 }));
 
+const DESKTOP_MQ = window.matchMedia('(min-width: 1200px) and (orientation: landscape)');
+const DESKTOP_MIN_FONT = 18;
+const DESKTOP_MAX_FONT = 42;
+
 const state = {
   index: 0,
   fontSize: 19,
+  desktopFontSize: 28,
+  autoFit: true,
+  lastFittedSize: 28,
   light: false,
   timerSec: 0,
   timerRunning: false,
@@ -977,6 +1157,12 @@ try {
   if (!Number.isNaN(savedIdx) && savedIdx >= 0 && savedIdx < SLIDES.length) state.index = savedIdx;
   const savedFont = parseInt(localStorage.getItem('bp_v4_font') || '19', 10);
   if (!Number.isNaN(savedFont) && savedFont >= 15 && savedFont <= 30) state.fontSize = savedFont;
+  const savedDesktopFont = parseInt(localStorage.getItem('bp_v4_desktop_font') || '28', 10);
+  if (!Number.isNaN(savedDesktopFont) && savedDesktopFont >= 16 && savedDesktopFont <= 48) {
+    state.desktopFontSize = savedDesktopFont;
+  }
+  const savedAutoFit = localStorage.getItem('bp_v4_autofit');
+  if (savedAutoFit !== null) state.autoFit = savedAutoFit !== '0';
   state.light = localStorage.getItem('bp_v4_light') === '1';
 } catch (e) {}
 
@@ -986,12 +1172,15 @@ const el = {
   stage: document.getElementById('stage'),
   slideThumb: document.getElementById('slideThumb'),
   slideTitle: document.getElementById('slideTitle'),
+  nextCue: document.getElementById('nextCue'),
+  nextCueTitle: document.getElementById('nextCueTitle'),
   notesStack: document.getElementById('notesStack'),
   prevBtn: document.getElementById('prevBtn'),
   nextBtn: document.getElementById('nextBtn'),
   gridBtn: document.getElementById('gridBtn'),
   fontDownBtn: document.getElementById('fontDownBtn'),
   fontUpBtn: document.getElementById('fontUpBtn'),
+  fitBtn: document.getElementById('fitBtn'),
   timerBtn: document.getElementById('timerBtn'),
   wakeBtn: document.getElementById('wakeBtn'),
   themeBtn: document.getElementById('themeBtn'),
@@ -1018,12 +1207,52 @@ function applyThemeAndFont() {
   document.documentElement.style.setProperty('--note-size', state.fontSize + 'px');
   document.body.classList.toggle('light', state.light);
   el.themeBtn.textContent = state.light ? '☾' : '☀';
+  el.fitBtn.classList.toggle('active', state.autoFit);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', state.light ? '#F3F6F8' : '#050709');
   try {
     localStorage.setItem('bp_v4_font', String(state.fontSize));
+    localStorage.setItem('bp_v4_desktop_font', String(state.desktopFontSize));
+    localStorage.setItem('bp_v4_autofit', state.autoFit ? '1' : '0');
     localStorage.setItem('bp_v4_light', state.light ? '1' : '0');
   } catch (e) {}
+  fitNotesToViewport();
+}
+
+function fitNotesToViewport() {
+  if (!DESKTOP_MQ.matches) {
+    document.documentElement.style.removeProperty('--desktop-note-size');
+    return;
+  }
+  if (!state.autoFit) {
+    document.documentElement.style.setProperty('--desktop-note-size', state.desktopFontSize + 'px');
+    state.lastFittedSize = state.desktopFontSize;
+    return;
+  }
+
+  const availH = el.notesStack.clientHeight;
+  if (availH <= 0) return;
+
+  // Binary search largest readable font size (in 0.5px steps) that fits without vertical overflow
+  let lo = DESKTOP_MIN_FONT * 2;
+  let hi = DESKTOP_MAX_FONT * 2;
+  let best = lo;
+
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const size = mid / 2;
+    document.documentElement.style.setProperty('--desktop-note-size', size + 'px');
+    if (el.notesStack.scrollHeight <= availH - 2) {
+      best = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+
+  const finalSize = best / 2;
+  document.documentElement.style.setProperty('--desktop-note-size', finalSize + 'px');
+  state.lastFittedSize = finalSize;
 }
 
 function buildScrubber() {
@@ -1090,7 +1319,17 @@ function renderSlide() {
   el.prevBtn.disabled = state.index === 0;
   el.nextBtn.disabled = state.index === SLIDES.length - 1;
   el.nextBtn.textContent = state.index === SLIDES.length - 1 ? 'Done ✓' : 'Next →';
+  if (state.index < SLIDES.length - 1) {
+    const nextSlide = SLIDES[state.index + 1];
+    el.nextCueTitle.textContent = 'S' + String(nextSlide.slide).padStart(2, '0') + ' — ' + nextSlide.title;
+    el.nextCue.disabled = false;
+  } else {
+    el.nextCueTitle.textContent = 'End of deck — Q&A';
+    el.nextCue.disabled = true;
+  }
   el.stage.scrollTop = 0;
+  el.notesStack.scrollTop = 0;
+  fitNotesToViewport();
 
   try {
     localStorage.setItem('bp_v4_idx', String(state.index));
@@ -1106,9 +1345,22 @@ function goTo(i) {
 // Navigation buttons
 el.prevBtn.addEventListener('click', () => goTo(state.index - 1));
 el.nextBtn.addEventListener('click', () => goTo(state.index + 1));
+el.nextCue.addEventListener('click', () => goTo(state.index + 1));
 
 // Font size controls
 el.fontDownBtn.addEventListener('click', () => {
+  if (DESKTOP_MQ.matches) {
+    if (state.autoFit) {
+      state.autoFit = false;
+      state.desktopFontSize = Math.round(state.lastFittedSize || 26);
+    }
+    if (state.desktopFontSize > 16) {
+      state.desktopFontSize = Math.max(16, state.desktopFontSize - 2);
+      applyThemeAndFont();
+      showToast('Font ' + state.desktopFontSize + 'px (manual)');
+    }
+    return;
+  }
   if (state.fontSize > 15) {
     state.fontSize -= 1;
     applyThemeAndFont();
@@ -1116,12 +1368,35 @@ el.fontDownBtn.addEventListener('click', () => {
   }
 });
 el.fontUpBtn.addEventListener('click', () => {
+  if (DESKTOP_MQ.matches) {
+    if (state.autoFit) {
+      state.autoFit = false;
+      state.desktopFontSize = Math.round(state.lastFittedSize || 26);
+    }
+    if (state.desktopFontSize < 48) {
+      state.desktopFontSize = Math.min(48, state.desktopFontSize + 2);
+      applyThemeAndFont();
+      showToast('Font ' + state.desktopFontSize + 'px (manual)');
+    }
+    return;
+  }
   if (state.fontSize < 30) {
     state.fontSize += 1;
     applyThemeAndFont();
     showToast('Font ' + state.fontSize + 'px');
   }
 });
+
+function toggleAutoFit() {
+  if (!DESKTOP_MQ.matches) return;
+  state.autoFit = !state.autoFit;
+  if (!state.autoFit) {
+    state.desktopFontSize = Math.round(state.lastFittedSize || 26);
+  }
+  applyThemeAndFont();
+  showToast(state.autoFit ? 'Auto-fit on (' + Math.round(state.lastFittedSize) + 'px)' : 'Auto-fit off');
+}
+el.fitBtn.addEventListener('click', toggleAutoFit);
 
 // Theme toggle
 el.themeBtn.addEventListener('click', () => {
@@ -1237,13 +1512,34 @@ el.stage.addEventListener('touchend', (e) => {
 // Keyboard shortcuts
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeLightbox(); closeGrid(); return; }
-  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(state.index + 1); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(state.index - 1); }
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(state.index + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(state.index - 1); }
+  if (!e.metaKey && !e.ctrlKey && !e.altKey && (e.key === 'f' || e.key === 'F')) {
+    e.preventDefault();
+    toggleAutoFit();
+  }
 });
+
+let resizeRaf = null;
+function scheduleFit() {
+  if (resizeRaf) cancelAnimationFrame(resizeRaf);
+  resizeRaf = requestAnimationFrame(() => {
+    resizeRaf = null;
+    fitNotesToViewport();
+  });
+}
+if ('ResizeObserver' in window) {
+  new ResizeObserver(scheduleFit).observe(el.stage);
+}
+window.addEventListener('resize', scheduleFit);
+if (DESKTOP_MQ.addEventListener) {
+  DESKTOP_MQ.addEventListener('change', scheduleFit);
+}
 
 buildScrubber();
 applyThemeAndFont();
 renderSlide();
+requestAnimationFrame(fitNotesToViewport);
 </script>
 </body>
 </html>
