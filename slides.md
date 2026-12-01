@@ -27,8 +27,7 @@ something slightly different: **what happens after you've shipped them**.
 
 <!-- p -->
 
-My name is **Roman**, and I'm a **Principal Security Engineer at Coupang**; before that — **Account
-Security TL at Meta**, and the **eng lead of Android Security and Privacy org in London**.
+My name is **Roman**. Prev life - leading **Android Security and Privacy** org at **Google London**, and **Account Security** techlead at Meta. These days - I'm a **Principal Security Engineer at Coupang**. My key area of interests is **building Secure UX** - or how to build security which **users want to use**.
 
 # The plan was simple
 
