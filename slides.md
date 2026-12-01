@@ -242,9 +242,7 @@ Also: people **don't necessarily see security the way we do**.
 
 <!-- ex -->
 
-**Thailand user research:** some associated **extra authn steps w/ greater security** — receiving
-**OTP**, typing it in, extra screen → **made them feel protected**. We remove all those steps & say
-it's **much more secure**. Our view: huge improvement. **Theirs: removed what made authn feel
+**Thailand user research:** - similar to what **Samantha** presented - some associated **extra authn steps w/ greater security** — receiving **OTP**, typing it in, extra screen → **made them feel protected**. We remove all those steps & say it's **much more secure**. Our view: huge improvement. **Theirs: removed what made authn feel
 secure.**
 
 <!-- p -->
